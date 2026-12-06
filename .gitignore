@@ -1,4 +1,17 @@
 node_modules
-.DS_Store
 dist
+.DS_Store
+
+# local env and secrets
 .env
+.env.*
+!.env.example
+
+# Superpowers brainstorming sessions (HTML mockups, server logs, pid files)
+.superpowers/
+
+# local process, log, and OS junk
+*.log
+*.pid
+.server-stopped
+Thumbs.db
