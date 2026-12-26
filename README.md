@@ -2,7 +2,7 @@
 
 > Check your Australian payslip in minutes. Log your shifts, pick your award, and see what you should have been paid.
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 [![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -90,4 +90,5 @@ This tool gives **estimates for information only**. It is not legal or financial
 
 ## License
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Licensed under [MITNC-1.1 (MIT + No Capture)](LICENSE), a source-available license
+(not OSI-approved open source). See the [official MITNC-1.1 text](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE).
