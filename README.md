@@ -1,73 +1,93 @@
 # 🇦🇺 AU Payslip Checker
 
-> A minimalist, privacy-first tool to verify Australian payslips based on 2025 Fair Work standards.
+> Check your Australian payslip in minutes. Log your shifts, pick your award, and see what you should have been paid.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white)](https://vitest.dev/)
+
+<img width="100%" alt="AU Payslip Checker preview" src="https://github.com/user-attachments/assets/45cba4d5-e82e-44df-ac43-57322f1de7f1" />
 
 ---
 
-## 🖥️ Preview
+## The problem
 
-<img width="100%" alt="AU Payslip Checker Preview" src="https://github.com/user-attachments/assets/45cba4d5-e82e-44df-ac43-57322f1de7f1" />
+Underpayment is common in Australia. It hits casuals, hospitality and retail staff, and working-holiday makers hardest. Pay rules live in Modern Awards and Enterprise Agreements full of overtime tiers, weekend penalties, minimum engagements and break rules. Most workers can't check their payslip by hand, so mistakes go unnoticed.
 
----
+**AU Payslip Checker** turns those rules into a simple calculator. You enter the hours you worked and the app shows a line-by-line estimate of what you should have been paid. Compare it with your payslip and you'll know whether something is off.
 
-## 🧮 Calculation Methodology
+## Key features
 
-This tool follows standard Australian labor guidelines, but please note that specific rules may vary by industry.
+- **Award-aware calculations**: choose from 40+ Fair Work Modern Awards (plus an example Enterprise Agreement). Each award has its own penalty rates, overtime tiers and break rules.
+- **Shift-by-shift logging**: add weekday, Saturday, Sunday and public-holiday shifts and get a weekly breakdown.
+- **Overtime and penalty engine**: handles daily and weekly ordinary-hours limits, tiered overtime (e.g. 1.5x then 2x), weekend and public-holiday rates, and minimum-payment guarantees.
+- **Casual and permanent modes**: works out casual loading correctly, so overtime and penalties use the base rate.
+- **Superannuation estimate**: shows the employer super that should be paid on top of your wages.
+- **Award reference pages**: a plain-language summary of each award's rules.
+- **Privacy-first**: everything runs in your browser. Your data is saved only in `localStorage`. There's no backend, no account and no tracking.
+- **Bilingual UI**: English and Traditional Chinese.
 
-### 1. Ordinary vs. Overtime (OT)
-- **Weekly Standard**: 38 hours.
-- **Daily Limit**: Dynamically calculated as `38 / [Days Worked]`. For a 5-day week, this is **7.6 hours**.
-- **Weekday OT**: The first 3 hours of overtime are calculated at **1.5x**, and any hours thereafter at **2x**.
+## Tech stack
 
-### 2. Weekend & Public Holiday Rules
-- **Saturday**: First 3 hours at **1.5x**, thereafter **2x**.
-- **Sunday**: All hours at **2x** with a **4-hour minimum payment guarantee**.
-- **Public Holiday**: All hours calculated at **2x** (based on common backpacker industry standards).
+| Layer     | Choice                                     |
+| --------- | ------------------------------------------ |
+| UI        | React 19 + TypeScript                      |
+| Build     | Vite                                       |
+| Testing   | Vitest (unit tests for calculator & award data) |
+| Linting   | ESLint + typescript-eslint                 |
+| Storage   | Browser `localStorage` (no server)         |
 
-### 3. Casual Employee Logic
-- Overtime and penalty rates are calculated based on the **Base Hourly Rate** (excluding the 25% casual loading).
+## Getting started
 
----
+**Prerequisites:** Node.js 20
 
-## ⚠️ Disclaimer (免責聲明)
+```bash
+git clone https://github.com/crayon3shawn/payslip-checker.git
+cd payslip-checker
+npm install
+npm run dev        # start the dev server at http://localhost:5173
+```
 
-This tool is provided for **informational and estimation purposes only**. 
-- **Accuracy**: While we strive for accuracy based on Fair Work standards, payroll logic can differ significantly between **Modern Awards**, **Enterprise Agreements (EA)**, and individual contracts.
-- **Not Legal Advice**: Do not use this tool as the sole basis for legal disputes. 
-- **Verification**: Always cross-check your pay with your specific company EA or the official [Fair Work Ombudsman](https://www.fairwork.gov.au/) resources.
+Other scripts:
 
----
+```bash
+npm test           # run the unit tests (Vitest)
+npm run lint       # lint the codebase
+npm run build      # type-check and build for production into dist/
+npm run preview    # serve the production build locally
+```
 
-## 🛠️ Project Structure
+## Project structure
 
 ```text
 src/
-├── constants/
-│   └── regulations.ts    <-- Adjust Super (12%), OT tiers, and standard hours here
-├── utils/
-│   └── calculator.ts     <-- Core logic handling Sunday minimums and OT ladders
-└── ...
+├── components/        # UI: main view, award selector, award detail page, modals
+├── data/awards.ts     # Award definitions: rates, OT tiers, penalties, break rules
+├── hooks/usePayslip.ts# State management + localStorage persistence
+├── utils/calculator.ts# Core pay calculation engine
+├── utils/formatters.ts
+└── locales/           # en / zh-TW translations
 ```
 
-## 🚀 Getting Started
+To add or adjust an award, edit `src/data/awards.ts`. The calculator reads its rules from there.
 
-1. **Clone & Install**
-   ```bash
-   git clone https://github.com/crayon3shawn/payslip-checker.git
-   cd payslip-checker
-   npm install
-   ```
+## How calculations work (default rules)
 
-2. **Run & Test**
-   ```bash
-   npm run dev
-   npm test
-   ```
+- **Ordinary hours**: 38 per week. The daily limit is `38 / days worked`, so 7.6 h for a 5-day week.
+- **Weekday overtime**: the first 3 hours at 1.5x, then 2x.
+- **Saturday**: the first 3 hours at 1.5x, then 2x.
+- **Sunday**: 2x, with a 4-hour minimum payment.
+- **Public holidays**: 2x.
+- **Casuals**: overtime and penalties are calculated on the base rate, without the 25% casual loading.
 
-## 📄 License
+Rates differ between awards. These defaults are overridden by whichever award you select.
 
-Licensed under **CC BY 4.0**.
+## Disclaimer
+
+This tool gives **estimates for information only**. It is not legal or financial advice. Pay can differ by Modern Award, Enterprise Agreement and individual contract. Always check against your award or EA and the [Fair Work Ombudsman](https://www.fairwork.gov.au/).
+
+## License
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
